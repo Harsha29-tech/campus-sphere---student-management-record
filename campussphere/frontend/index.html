@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusSphere – Student Record Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div id="app-shell" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+            <span class="brand-text">CampusSphere</span>
+            <button id="toggle-sidebar" class="icon-btn" title="Collapse sidebar">&#9776;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="dashboard">Dashboard</button>
+            <button class="nav-item" data-view="students">Student Directory</button>
+            <button class="nav-item" data-view="add">Add Student</button>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="muted" style="font-size:12px;">Student Record System</span>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="breadcrumb" id="breadcrumb">CampusSphere / Dashboard</div>
+            <div class="topbar-actions">
+                <button id="open-add-btn" class="btn-primary">+ Add Student</button>
+            </div>
+        </header>
+
+        <div id="toast-box" class="toast hidden"></div>
+
+        <main class="content">
+            <section id="view-dashboard" class="view-section">
+                <div class="kpi-grid">
+                    <div class="card"><span class="label">Total Students</span><strong id="kpi-total" class="mono">0</strong></div>
+                    <div class="card"><span class="label">Departments</span><strong id="kpi-depts" class="mono">0</strong></div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h2>Department-Wise Student Statistics</h2>
+                    <div id="dept-bars" class="dept-bars"></div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h2>Recently Added Students</h2>
+                    <table class="data-table">
+                        <thead><tr><th>USN</th><th>Name</th><th>Department</th><th>Year / Sem</th></tr></thead>
+                        <tbody id="recent-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="view-students" class="view-section hidden">
+                <div class="toolbar">
+                    <input id="search-input" type="text" placeholder="Search by Name or USN..." />
+                    <select id="dept-filter">
+                        <option value="all">All Departments</option>
+                        <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                        <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                        <option value="Artificial Intelligence & Data Science">Artificial Intelligence &amp; Data Science</option>
+                        <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                    </select>
+                </div>
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>USN</th><th>Name</th><th>Department</th><th>Year / Sem</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="students-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div id="student-modal" class="modal hidden">
+    <div class="modal-card">
+        <h2 id="modal-title">Add New Student</h2>
+        <form id="student-form">
+            <input type="hidden" id="student-id" />
+            <div class="grid-2">
+                <div class="field"><label>USN</label><input id="f-usn" required /></div>
+                <div class="field"><label>Full Name</label><input id="f-name" required /></div>
+                <div class="field"><label>Department</label><input id="f-dept" required /></div>
+                <div class="field"><label>Year / Semester</label><input id="f-year" required /></div>
+                <div class="field"><label>Email</label><input id="f-email" type="email" required /></div>
+                <div class="field"><label>Phone</label><input id="f-phone" required /></div>
+            </div>
+            <div class="field"><label>Address</label><textarea id="f-address" rows="2" required></textarea></div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-modal" class="btn-outline">Cancel</button>
+                <button type="submit" class="btn-primary">Save Student</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #EBF1FA;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.campus-canvas-bg {
+  background-color: #EBF1FA;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(37, 99, 235, 0.14) 0px, transparent 46%),
+    radial-gradient(at 88% 12%, rgba(6, 182, 212, 0.14) 0px, transparent 46%),
+    radial-gradient(at 78% 72%, rgba(15, 33, 69, 0.08) 0px, transparent 52%),
+    radial-gradient(at 18% 85%, rgba(37, 99, 235, 0.08) 0px, transparent 48%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.campus-navy-surface {
+  background: linear-gradient(180deg, #060E1F 0%, #0B1936 60%, #0E234A 100%);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.campus-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease;
+}
+
+.campus-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(7, 17, 36, 0.16);
+}
+
+.btn-press {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 150ms ease,
+              opacity 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .campus-card-hover:hover {
+    transform: none;
+  }
+}

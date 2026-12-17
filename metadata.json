@@ -1,0 +1,6 @@
+{
+  "name": "Quiz Master – Test Your Knowledge",
+  "description": "An interactive online quiz platform featuring multi-subject assessments, user accounts, score history, and a competitive leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
